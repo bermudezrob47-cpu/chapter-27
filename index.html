@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#07060d">
+<meta name="color-scheme" content="dark">
+<title>The Multiverse of You · Chapter 27</title>
+<meta name="description" content="A very special production. 27 years in the making.">
+<meta property="og:title" content="The Multiverse of You · Chapter 27">
+<meta property="og:description" content="A very special production. 27 years in the making.">
+<meta property="og:image" content="assets/og.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="is-gated">
+<canvas id="stars" aria-hidden="true"></canvas>
+<div class="nebula" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="topline" aria-hidden="true"><i id="progressFill"></i></div>
+
+<header id="hud" class="hud" hidden></header>
+
+<!-- Pre-show: the ticket -->
+<section id="gate" class="gate" aria-label="Movie ticket"></section>
+
+<!-- Opening credits -->
+<section id="opening" class="opening" hidden aria-label="Opening credits"></section>
+
+<main id="story" class="story" hidden>
+  <section id="ch1" class="chapter" data-scene="multiverse"></section>
+  <section id="ch2" class="chapter" data-scene="dossier"></section>
+  <section id="ch3" class="chapter" data-scene="cinema"></section>
+  <section id="ch4" class="chapter" data-scene="travel"></section>
+  <section id="intermission" class="chapter" data-scene="intermission"></section>
+  <section id="ch5" class="chapter" data-scene="food"></section>
+  <section id="ch6" class="chapter" data-scene="intimate"></section>
+  <section id="ch7" class="chapter" data-scene="stars"></section>
+  <section id="cake" class="chapter" data-scene="cake"></section>
+  <section id="ch8" class="chapter" data-scene="finale"></section>
+  <section id="theend" class="chapter" data-scene="finale"></section>
+</main>
+
+<section id="credits" class="credits" hidden aria-label="End credits"></section>
+<div id="sheet-root"></div>
+<nav id="scenes" class="scenes" hidden aria-label="Scene selection"></nav>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<noscript><p style="color:#fff;padding:2rem;font-family:sans-serif">This movie needs JavaScript turned on.</p></noscript>
+
+<script src="assets/photos/manifest.js"></script>
+<script src="js/content.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
