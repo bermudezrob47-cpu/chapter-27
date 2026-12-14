@@ -38,9 +38,9 @@ window.MOY = {
                       hot: [{ x: .6, y: .45, text: "I saw that." }] },
     "trattoria":    { alt: "Laughing and looking at each other at a restaurant", fx: .5, fy: .42 },
     "golden":       { alt: "Smiling at a restaurant table in golden evening light", fx: .51, fy: .37 },
-    "rio":          { alt: "Together in a wooden boat on the Rio Misterioso ride above the sea at sunset", fx: .42, fy: .5 },
+    "rio":          { alt: "Together in a wooden boat on the Río Misterioso water ride, the sea and a sunset behind them", fx: .42, fy: .5 },
     "party-selfie": { alt: "Party selfie in a red top, doing The Pucker", fx: .62, fy: .58 },
-    "ornament":     { alt: "A 2011 school photo framed in a popsicle-stick Christmas ornament with a star", fx: .48, fy: .52 },
+    "ornament":     { alt: "A popsicle-stick Christmas ornament she made in 2011, framing her school photo, with a star on top", fx: .48, fy: .52 },
     "poncho":       { alt: "Thumbs up in a rain poncho on a grey day", fx: .44, fy: .47 },
     "church-hug":   { alt: "Hugging Roberto's mom inside a church, two big smiles", fx: .5, fy: .42 },
     "flex":         { alt: "Gym mirror selfie, flexing", fx: .52, fy: .42 },
@@ -223,7 +223,7 @@ window.MOY = {
     origin: [
       { phase: "Phase One", name: "First Appearance", photo: "baby", text: "Big eyes. Serious face. Already deciding whether you were funny." },
       { phase: "Phase Two", name: "The Jersey Era", photo: "jersey", text: "White headband, #33 jersey, total confidence. Basketball skills: unconfirmed. Smile: confirmed." },
-      { phase: "Phase Three", name: "Class of 2011", photo: "ornament", text: "School photo, popsicle-stick frame, glitter star. Somebody kept this for fifteen years. Of course they did." },
+      { phase: "Phase Three", name: "Handmade, 2011", photo: "ornament", text: "School photo, popsicle-stick frame, glitter star, all made by hand in 2011. Still around fifteen years later. Of course it is." },
       { phase: "Phase Four", name: "Now Showing", photo: "golden", text: "Twenty-seven. Same big eyes. Even bigger heart. Still doing The Pucker." }
     ]
   },
@@ -306,7 +306,7 @@ window.MOY = {
       cover: "Passport", series: "The Multiverse of You", tap: "Tap to open",
       fields: [["Holder", "The Main Character"], ["Travel companion", "Me (permanently)"], ["Valid in", "Every universe"], ["Issued", "Chapter 27"]],
       stamps: [
-        { t: "Río Misterioso", s: "Ibai Misteriotsua", c: "#d4575b" },
+        { t: "Boat Ride", s: "Río Misterioso", c: "#d4575b" },
         { t: "Rail Pass", s: "Destination: nap", c: "#4f7fe0" },
         { t: "Rain Date", s: "Damp edition", c: "#9a6ae0" },
         { t: "Night Walks", s: "Laughing allowed", c: "#d39a35" },
@@ -315,8 +315,8 @@ window.MOY = {
     },
     postcardsHint: "Tap a postcard to flip it",
     postcards: [
-      { photo: "rio", front: "Greetings from the Basque Coast", stamp: "Río Misterioso",
-        back: "A boat ride called the Mysterious River. Mystery level: low. View level: unreal. Company: the best there is." },
+      { photo: "rio", front: "Greetings from the Basque Coast", stamp: "Boat Ride",
+        back: "The sign on the wall says Río Misterioso: the Mysterious River. Mystery level: low. View level: unreal. Company: the best there is." },
       { photo: "night-laugh", front: "Greetings from a Night Walk", stamp: "Night Walks",
         back: "Whatever the joke was, it won. Hat on, eyes closed, laughing in the middle of the street. Favorite souvenir so far." },
       { photo: "poncho", front: "Greetings from the Rain", stamp: "Damp Edition",
@@ -453,7 +453,7 @@ window.MOY = {
       { t: "You have aura. Sometimes literally (see: the glowing mask). That's aura.", photo: "aura" },
       { t: "You're strong. Gym strong, yes (we've all seen the flex), but the other kind too.", photo: "flex" },
       { t: "You've been confidently pulling off a look since the white headband and the #33 jersey.", photo: "jersey" },
-      { t: "Somebody saved a popsicle-stick ornament with your face on it for fifteen years. That's the effect you've always had on people.", photo: "ornament" },
+      { t: "You made a popsicle-stick ornament in 2011, and it's still around fifteen years later. The best things you make tend to last. Ask anyone who knows you.", photo: "ornament" },
       { t: "You're my favorite person to sit next to in a dark theater.", photo: "toad" },
       { t: "You turn \"let's grab something to eat\" into one of the best parts of my day.", photo: "golden" },
       { t: "You're the best travel partner I know, even when you sleep through the scenery." },
@@ -477,6 +477,7 @@ window.MOY = {
     sub: "Twenty-seven candles. Tap them, swipe across them, or blow.",
     mic: "Blow (uses the mic)",
     micNo: "No mic? Tapping works just as well.",
+    listening: "Listening… now blow!",
     left: "candles left",
     done: "Wish received. Contents: classified. That's the rule."
   },
@@ -519,7 +520,7 @@ window.MOY = {
       ["Pastry Department", "One tray of cookies"],
       ["Signature Move Consultant", "The Pucker"],
       ["Props", "One popsicle-stick ornament (2011) · one #33 jersey · one backwards cap"],
-      ["Stunt Coordinator", "Río Misterioso"],
+      ["Stunt Coordinator", "The Río Misterioso boat ride"],
       ["Weather", "Rain (defeated)"],
       ["Transportation", "One very comfortable train seat"],
       ["Visual Effects", "That laugh"],

@@ -905,6 +905,7 @@ body.is-gated .yt-pill, body.is-opening .yt-pill, body.credits-on .yt-pill { dis
 @keyframes flicker { 0% { transform: rotate(-3deg) scaleY(1); } 50% { transform: rotate(2deg) scaleY(1.12) scaleX(.92); } 100% { transform: rotate(-1deg) scaleY(.94); } }
 .smoke { position: absolute; bottom: 40px; left: 50%; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: rgba(200, 200, 210, .5); opacity: 0; font-style: normal; }
 .candle.out .flame { transform: scale(0); opacity: 0; animation: none; }
+.candles .flame { translate: calc(var(--wind, 0) * 5px) 0; scale: calc(1 - var(--wind, 0) * .35) calc(1 - var(--wind, 0) * .2); }
 .candle.out .smoke { animation: smoke 1.6s ease-out forwards; }
 @keyframes smoke { 0% { opacity: .7; transform: translate(0, 0) scale(1); } 100% { opacity: 0; transform: translate(6px, -46px) scale(3.5); } }
 .cake { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; width: 100%; }

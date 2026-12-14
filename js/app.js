@@ -1282,41 +1282,76 @@
 
   async function micBlow(blow, left) {
     const btn = $('#micBtn');
+    const wrap = $('#candles');
+    if (btn.classList.contains('listening')) return;
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { toast(C.cake.micNo); return; }
+    // Start the audio engine inside the tap itself: iPhone won't start one after the permission pop-up.
+    const AC = window.AudioContext || window.webkitAudioContext;
+    let ac;
+    try { ac = new AC(); ac.resume(); } catch (e) { toast(C.cake.micNo); return; }
+    const label = btn.innerHTML;
+    btn.classList.add('listening');
+    btn.innerHTML = `🎤 ${C.cake.listening}`;
+    let stream = null, src = null, done = false;
+    const finish = () => {
+      if (done) return;
+      done = true;
+      if (stream) stream.getTracks().forEach((t) => t.stop());
+      try { if (src) src.disconnect(); ac.close(); } catch (e) { /* already closed */ }
+      btn.classList.remove('listening');
+      btn.innerHTML = label;
+      wrap.style.removeProperty('--wind');
+    };
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
-      const ac = SND.context() || new (window.AudioContext || window.webkitAudioContext)();
-      if (ac.state === 'suspended') await ac.resume();
-      const src = ac.createMediaStreamSource(stream);
-      const an = ac.createAnalyser();
-      an.fftSize = 1024;
-      src.connect(an);
-      const buf = new Uint8Array(an.fftSize);
-      btn.classList.add('listening');
-      let last = 0, stop = false;
-      setTimeout(() => { stop = true; }, 30000);
-      const loop = (now) => {
-        an.getByteTimeDomainData(buf);
-        let sum = 0;
-        for (let i = 0; i < buf.length; i++) { const v = (buf[i] - 128) / 128; sum += v * v; }
-        const rms = Math.sqrt(sum / buf.length);
-        if (rms > 0.16 && now - last > 55) {
-          last = now;
-          const lit = $$('.candle:not(.out)');
-          blow(lit[(Math.random() * lit.length) | 0]);
-        }
-        if (stop || left() === 0) {
-          stream.getTracks().forEach((t) => t.stop());
-          src.disconnect();
-          btn.classList.remove('listening');
-          return;
-        }
-        requestAnimationFrame(loop);
-      };
-      requestAnimationFrame(loop);
+      stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+      if (ac.state !== 'running') await ac.resume();
     } catch (e) {
+      finish();
       toast(C.cake.micNo);
+      return;
     }
+    src = ac.createMediaStreamSource(stream);
+    const an = ac.createAnalyser();
+    an.fftSize = 1024;
+    const mute = ac.createGain();
+    mute.gain.value = 0;
+    // Safari only feeds an analyser whose output reaches the speakers, so route it there at zero volume.
+    src.connect(an); an.connect(mute); mute.connect(ac.destination);
+    const buf = new Uint8Array(an.fftSize);
+    const t0 = performance.now();
+    let floor = 0, frames = 0, hot = 0, last = 0;
+    setTimeout(finish, 30000);
+    const loop = (now) => {
+      if (done) return;
+      an.getByteTimeDomainData(buf);
+      let sum = 0;
+      for (let i = 0; i < buf.length; i++) { const v = (buf[i] - 128) / 128; sum += v * v; }
+      const rms = Math.sqrt(sum / buf.length);
+      if (now - t0 < 350) {
+        // listen to the room for a moment first, so a noisy room doesn't count as blowing
+        floor = (floor * frames + Math.min(rms, 0.05)) / ++frames;
+      } else {
+        const thr = Math.max(0.045, floor * 3);
+        if (rms > thr) {
+          hot++;
+          if (hot >= 2 && now - last > 45) {
+            last = now;
+            const n = rms > thr * 2.5 ? 2 : 1;
+            for (let k = 0; k < n; k++) {
+              const lit = $$('.candle:not(.out)', wrap);
+              if (lit.length) blow(lit[(Math.random() * lit.length) | 0]);
+            }
+          }
+        } else {
+          hot = 0;
+          floor = floor * 0.97 + Math.min(rms, thr) * 0.03;
+        }
+        wrap.style.setProperty('--wind', Math.min(1, rms / 0.18).toFixed(2));
+      }
+      if (left() === 0) { finish(); return; }
+      requestAnimationFrame(loop);
+    };
+    requestAnimationFrame(loop);
   }
 
   function cakeDone() {
