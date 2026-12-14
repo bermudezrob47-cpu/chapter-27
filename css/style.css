@@ -1054,6 +1054,10 @@ body.flash::after { content: ''; position: fixed; inset: 0; z-index: 98; backgro
 .toast.on { transform: translate(-50%, 0); opacity: 1; }
 
 /* ------------------------------------------------------------------ larger screens */
+@media (max-width: 459px) {
+  .op-skip { top: calc(14px + var(--safe-t)); bottom: auto; }
+}
+
 @media (min-width: 560px) {
   .portals { gap: 24px 22px; }
   .abilities { grid-template-columns: repeat(3, minmax(0, 1fr)); }
