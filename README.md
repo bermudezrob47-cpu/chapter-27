@@ -108,7 +108,8 @@ Everything she reads is in **`js/content.js`**. The settings at the top:
 
 | Setting | What it does |
 |---|---|
-| `herName` | Her name. Empty means the site says "you" / "My love". |
+| `herName` | Her name (opening credits, ticket, dossier, end credits). |
+| `nickname` | What you call her. The letter greeting and the finale use it. |
 | `fromName` | How the letter is signed. |
 | `youtubeId` | The YouTube video that plays as the theme (`""` turns it off). |
 | `youtubeStart` | Start the song this many seconds in. |
@@ -134,10 +135,11 @@ That writes small and large `.webp` copies with location data and other metadata
 removed, and updates `assets/photos/manifest.js`. Any spot whose photo is missing is
 hidden automatically, so the site works with whatever photos exist.
 
-Photos 21–26 are expected as: 21 hair rollers · 22 drinks with the backwards cap ·
+Photos 21–34 are: 21 hair rollers · 22 drinks with the backwards cap ·
 23 with the little one (both pointing) · 24 the doll box · 25 matching ski sweaters ·
-26 the chapel. **27** (optional) is a photo of her with her sibling for the Sister
-Universe; without it, that universe shows an emblem instead.
+26 the chapel · 27 with her sister and a brother · 28 the conference (the top is cut
+to drop a logo) · 29 with her mom · 30 the glowing face mask · 31 the procession ·
+32 with her two nephews · 33 lifting her baby nephew · 34 the tray of cookies.
 
 Each photo's face position, alt text and hidden speech-bubble notes are in the
 `photos` section of `content.js` (`fx` / `fy` are the face position from 0 to 1).

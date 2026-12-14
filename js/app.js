@@ -43,6 +43,7 @@
     drop: svg('<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>'),
     eye: svg('<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'),
     moon: svg('<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>'),
+    aura: svg('<circle cx="12" cy="13" r="4.5"/><path d="M5.5 7.5a9 9 0 0 1 13 0M3 4.8a12.5 12.5 0 0 1 18 0"/><path d="M10.4 12.4h.01M13.6 12.4h.01"/>'),
     spark: svg('<path d="M12 2v5M12 17v5M2 12h5M17 12h5M5 5l3.5 3.5M15.5 15.5L19 19M19 5l-3.5 3.5M8.5 15.5L5 19"/>'),
     ff: svg('<path d="M4 6l8 6-8 6zM12 6l8 6-8 6z"/>'),
     arrow: svg('<path d="M5 12h14M13 6l6 6-6 6"/>'),
@@ -329,7 +330,7 @@
     let k = 0;
     const letters = o.title.split(' ').map((word) => `<span class="op-word">${[...word].map((ch) => `<span class="op-l" style="--i:${k++}">${ch}</span>`).join('')}</span>`).join(' ');
     $('#opening').innerHTML = `
-      <div class="op-lines">${o.lines.map((l, i) => `<p class="op-line op-line-${i}">${l}</p>`).join('')}</div>
+      <div class="op-lines${C.herName ? ' has-name' : ''}">${o.lines.map((l, i) => `<p class="op-line op-line-${i}">${i === 3 && C.herName ? `<span class="op-name">${esc(C.herName)}</span>` : ''}${l}</p>`).join('')}</div>
       <div class="op-flip" aria-hidden="true">${frames.map((f) => `<img src="assets/photos/${f}-sm.webp" alt="">`).join('')}</div>
       <div class="op-title">
         <h1 class="op-h1" aria-label="${esc(o.title)}">${letters}</h1>
@@ -418,7 +419,11 @@
   /* ================================================================== CHAPTER I · multiverse */
   const UCOLOR = { aunt: '#ffb547', daughter: '#ff9cc0', sister: '#41e3cf', girlfriend: '#ff4f6d', prime: '#f2c46d' };
   const EMBLEM = {
-    sister: `<svg viewBox="0 0 220 140" aria-hidden="true"><circle cx="84" cy="70" r="54"/><circle cx="136" cy="70" r="54"/><text x="56" y="80">1P</text><text x="140" y="80">2P</text><path class="em-heart" d="M110 92c-10-8-16-13-16-20a8 8 0 0 1 16-2 8 8 0 0 1 16 2c0 7-6 12-16 20z"/></svg>`
+    sister: `<svg class="emb6" viewBox="0 0 340 140" role="img" aria-label="Player 4 of 6: three older siblings, two younger brothers">`
+      + [[30, 22, '1P'], [82, 22, '2P'], [134, 22, '3P'], [196, 32, '4P'], [258, 22, '5P'], [310, 22, '6P']]
+        .map(([x, r, t]) => `<g class="pl${t === '4P' ? ' p4' : ''}" style="--d:${(x / 60).toFixed(2)}s"><circle cx="${x}" cy="66" r="${r}"/><text x="${x}" y="${t === '4P' ? 75 : 72}">${t}</text></g>`).join('')
+      + `<path class="em-heart" d="M196 26c-6-5-10-8-10-12.5a5 5 0 0 1 10-1.2 5 5 0 0 1 10 1.2c0 4.5-4 7.5-10 12.5z"/>`
+      + `<path class="em-brk" d="M10 104v6h146v-6M238 104v6h92v-6"/><text class="em-lbl" x="83" y="130">OLDER</text><text class="em-lbl" x="284" y="130">YOUNGER</text></svg>`
   };
 
   function renderCh1() {
@@ -473,10 +478,11 @@
     let media;
     if (u.photos) {
       const list = u.photos.filter(([s]) => has(s));
-      media = `<div class="uni-duo">${list.map(([s, cap], i) => `<figure class="polaroid tilt-${i}">${ph(s, { ratio: 0.8, hot: true, px: 300 })}<figcaption>${cap}</figcaption></figure>`).join('')}</div>`;
+      media = `<div class="uni-duo n${list.length}">${list.map(([s, cap], i) => `<figure class="polaroid tilt-${i}">${ph(s, { ratio: 0.8, hot: true, px: 300 })}<figcaption>${cap}</figcaption></figure>`).join('')}</div>`;
     } else if (has(u.photo)) {
       const ratio = P[u.photo].w > P[u.photo].h ? 1.3 : 0.82;
       media = `<figure class="polaroid">${ph(u.photo, { ratio, hot: true, px: 380 })}<figcaption>${u.caption}</figcaption></figure>`;
+      if (u.emblem && EMBLEM[id]) media = `<div class="uni-emblem uni-emblem-sm">${EMBLEM[id]}</div>` + media;
     } else {
       media = `<div class="uni-emblem">${EMBLEM[id] || `<span class="uni-emblem-txt">${u.code}</span>`}</div>`;
     }
@@ -516,7 +522,8 @@
       let evidence = '';
       if (a.fan) {
         const items = a.fan.filter(([s]) => has(s));
-        evidence = `<span class="fan">${items.map(([s, fx, fy, z], i) => `<span class="fan-item" style="--r:${((i - (items.length - 1) / 2) * 9).toFixed(1)}deg;--x:${((i - (items.length - 1) / 2) * 30).toFixed(0)}px;--i:${i}">${ph(s, { ratio: 1, fx, fy, z, px: 110 })}</span>`).join('')}</span>`;
+        const step = items.length > 5 ? 108 / (items.length - 1) : 30;
+        evidence = `<span class="fan">${items.map(([s, fx, fy, z], i) => `<span class="fan-item" style="--r:${((i - (items.length - 1) / 2) * (step * 0.3)).toFixed(1)}deg;--x:${((i - (items.length - 1) / 2) * step).toFixed(0)}px;--i:${i}">${ph(s, { ratio: 1, fx, fy, z, px: 110 })}</span>`).join('')}</span>`;
       } else if (has(a.photo)) {
         evidence = `<span class="ab-photo">${ph(a.photo, { ratio: 1.5, px: 300 })}</span>`;
       }
@@ -1325,7 +1332,7 @@
   /* ================================================================== CHAPTER VIII · letter + finale */
   function renderCh8() {
     const d = C.ch8;
-    const greet = C.herName ? `${esc(C.herName)},` : d.greeting;
+    const greet = C.nickname ? `${esc(C.nickname)},` : d.greeting;
     $('#ch8').innerHTML = `
       ${head('ch8', d.lede)}
       <div class="envelope rv ${S.done.letter ? 'open' : ''}" id="envelope">

@@ -274,6 +274,8 @@ body.is-gated .yt-pill, body.is-opening .yt-pill, body.credits-on .yt-pill { dis
 .op-line-0, .op-line-1 { font-family: var(--f-display); font-weight: 400; letter-spacing: .32em; text-transform: uppercase; font-size: clamp(18px, 4.6vw, 28px); color: var(--gold-2); }
 .op-line-2 { font-family: var(--f-display); font-size: 15px; letter-spacing: .5em; color: var(--gold); margin-bottom: 7.5em; }
 .op-line-3 { font-style: italic; margin-top: 1.4em; }
+.has-name .op-line-2 { margin-bottom: 12em; }
+.op-name { display: block; margin-bottom: .32em; font: 400 clamp(46px, 12vw, 76px)/1 var(--f-display); font-style: normal; letter-spacing: .1em; color: var(--ink); text-shadow: 0 0 28px rgba(242, 196, 109, .35); }
 .op-flip { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
 .op-flip img { grid-area: 1 / 1; width: min(78vw, 420px); aspect-ratio: 4 / 5; object-fit: cover; border-radius: 6px; opacity: 0; transform: scale(1.04) rotate(var(--r, 0deg)); box-shadow: 0 30px 60px rgba(0, 0, 0, .6); }
 .op-flip img:nth-child(odd) { --r: -2deg; }
@@ -457,6 +459,11 @@ body.is-gated .yt-pill, body.is-opening .yt-pill, body.credits-on .yt-pill { dis
 .uni-duo .tilt-0 { transform: rotate(-5deg) translateX(8px); z-index: 1; }
 .uni-duo .tilt-1 { transform: rotate(4deg) translate(-8px, 18px); }
 .uni-duo .polaroid figcaption { font-size: 17px; }
+.uni-duo.n3 .polaroid { width: 36%; max-width: 200px; }
+.uni-duo.n3 .tilt-0 { transform: rotate(-7deg) translate(14px, 10px); z-index: 1; }
+.uni-duo.n3 .tilt-1 { transform: rotate(1.5deg) translateY(-4px); z-index: 2; }
+.uni-duo.n3 .tilt-2 { transform: rotate(7deg) translate(-14px, 14px); z-index: 1; }
+.uni-duo.n3 .polaroid figcaption { font-size: 15px; line-height: 1.15; padding-bottom: 8px; }
 .uni-emblem { width: min(80%, 300px); margin: 6px 0 28px; }
 .uni-emblem svg { width: 100%; overflow: visible; }
 .uni-emblem circle { fill: none; stroke: var(--uc); stroke-width: 2; filter: drop-shadow(0 0 8px var(--uc)); }
@@ -468,6 +475,17 @@ body.is-gated .yt-pill, body.is-opening .yt-pill, body.credits-on .yt-pill { dis
 .uni-emblem .em-heart { fill: var(--rose); filter: drop-shadow(0 0 8px var(--rose)); transform-origin: 110px 80px; animation: beat 1.6s ease-in-out infinite; }
 @keyframes beat { 15% { transform: scale(1.2); } 30% { transform: scale(1); } 45% { transform: scale(1.12); } 60% { transform: scale(1); } }
 .uni-emblem-txt { font: 400 60px var(--f-display); color: var(--uc); }
+.uni-emblem-sm { width: min(92%, 380px); margin: 0 0 20px; }
+.emb6 .pl circle { animation: none; opacity: .5; }
+.emb6 .pl text { text-anchor: middle; font-size: 17px; opacity: .6; }
+.emb6 .p4 circle { opacity: 1; stroke-width: 3; animation: p4glow 2.4s ease-in-out infinite; }
+.emb6 .p4 text { font-size: 26px; opacity: 1; fill: var(--uc); }
+.emb6 .pl:not(.p4) { animation: plbob 4s var(--d, 0s) ease-in-out infinite; }
+.emb6 .em-heart { transform-origin: 196px 16px; }
+.emb6 .em-brk { fill: none; stroke: var(--ink-3, rgba(246, 239, 228, .45)); stroke-width: 1.5; }
+.emb6 .em-lbl { text-anchor: middle; font: 600 11px var(--f-sans); letter-spacing: .32em; fill: var(--ink-3, rgba(246, 239, 228, .55)); }
+@keyframes p4glow { 50% { filter: drop-shadow(0 0 16px var(--uc)); } }
+@keyframes plbob { 50% { transform: translateY(-3px); } }
 .uni-body p { font: 300 18px/1.65 var(--f-serif); color: var(--ink); margin-bottom: 16px; opacity: 0; transform: translateY(10px); }
 .sheet.open .uni-body p { animation: rise .9s calc(.55s + var(--i, 0) * .18s) var(--ease) forwards; }
 .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 10px 0 24px; }

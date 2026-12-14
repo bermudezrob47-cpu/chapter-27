@@ -5,7 +5,8 @@
    Quick personal settings first:
    ===================================================================== */
 window.MOY = {
-  herName: "",              // her name, e.g. "Sofia". Leave "" and the site simply says "you" / "My love".
+  herName: "Andrea",        // her name: opening credits, ticket, dossier, end credits
+  nickname: "Mor",          // what you call her: the letter greeting and the finale use this
   fromName: "Roberto",      // how the letter is signed
   youtubeId: "XNCQZ0wxphY",  // the theme that plays when the show opens (YouTube video id). "" turns it off.
   youtubeStart: 0,           // start the song this many seconds in
@@ -21,7 +22,7 @@ window.MOY = {
   photos: {
     "thrift":       { alt: "Holding up a T-shirt in a thrift store that reads Girlfriend, Fiancee, Wife, with Wife checked", fx: .62, fy: .45,
                       hot: [{ x: .42, y: .33, text: "Found in the MENS section. We have questions." }] },
-    "toad":         { alt: "Selfie together at the movies in front of a giant mushroom poster", fx: .52, fy: .56,
+    "toad":         { alt: "Selfie together at the movies in front of a giant Toad poster", fx: .52, fy: .56,
                       hot: [{ x: .36, y: .22, text: "Toad approves." }] },
     "night-laugh":  { alt: "Laughing with eyes closed in a bucket hat on a street at night", fx: .41, fy: .5 },
     "dance":        { alt: "On a dance floor in pom-pom flower crowns, one arm in the air", fx: .6, fy: .45 },
@@ -41,7 +42,7 @@ window.MOY = {
     "party-selfie": { alt: "Party selfie in a red top, doing The Pucker", fx: .62, fy: .58 },
     "ornament":     { alt: "A 2011 school photo framed in a popsicle-stick Christmas ornament with a star", fx: .48, fy: .52 },
     "poncho":       { alt: "Thumbs up in a rain poncho on a grey day", fx: .44, fy: .47 },
-    "church-hug":   { alt: "A warm hug and two big smiles inside a church", fx: .5, fy: .42 },
+    "church-hug":   { alt: "Hugging Roberto's mom inside a church, two big smiles", fx: .5, fy: .42 },
     "flex":         { alt: "Gym mirror selfie, flexing", fx: .52, fy: .42 },
     "kart":         { alt: "Selfie together in front of a kart-racing backdrop and balloons", fx: .55, fy: .7 },
     "garden":       { alt: "Portrait together in a garden full of flowers", fx: .5, fy: .36 },
@@ -51,6 +52,17 @@ window.MOY = {
     "barbie":       { alt: "Standing in a life-size doll box", fx: .58, fy: .55 },
     "sweaters":     { alt: "Together in matching ski Christmas sweaters", fx: .6, fy: .42 },
     "chapel":       { alt: "Kneeling side by side in a small chapel", fx: .6, fy: .5 },
+    "sister":       { alt: "Selfie at a restaurant table with her sister and one of her brothers", fx: .5, fy: .45,
+                      hot: [{ x: .47, y: .36, text: "Siblings present: 2 of 5. Roll call continues." }] },
+    "focus":        { alt: "Listening closely at a conference, lanyard on, notebook open", fx: .57, fy: .36 },
+    "mom":          { alt: "Selfie with her mom, her doing The Pucker", fx: .45, fy: .42,
+                      hot: [{ x: .27, y: .56, text: "The Pucker, deployed right next to her mom. Fearless." }] },
+    "aura":         { alt: "Thumbs up from behind a glowing pink LED face mask", fx: .55, fy: .62,
+                      hot: [{ x: .56, y: .5, text: "That's aura." }] },
+    "procession":   { alt: "Together at a church procession, him carrying a crucifix, her leaning on his shoulder", fx: .46, fy: .52 },
+    "nephews":      { alt: "Holding her two nephews in matching checked shirts", fx: .6, fy: .4 },
+    "liftoff":      { alt: "Lifting her baby nephew high into the air", fx: .56, fy: .4 },
+    "cookies":      { alt: "Smiling and holding up a tray of fresh cookies", fx: .53, fy: .42 },
     "book":         { alt: "The book on the train table: The Joy of the In-Between", fx: .5, fy: .5 }
   },
 
@@ -70,7 +82,7 @@ window.MOY = {
 
   opening: {
     lines: ["A very special production", "27 years in the making", "Starring", "someone who makes the world a little better just by being in it"],
-    flipbook: ["garden", "toad", "night-laugh", "jersey", "rio", "aunt", "flex", "ashes", "kart", "golden", "poncho", "barbie", "baby", "trattoria", "sideeye", "dance", "sweaters", "ornament", "cheers", "train"],
+    flipbook: ["garden", "toad", "night-laugh", "jersey", "rio", "aunt", "flex", "aura", "ashes", "kart", "golden", "cookies", "poncho", "barbie", "baby", "trattoria", "rollers", "sideeye", "dance", "sweaters", "ornament", "focus", "cheers", "train"],
     title: "The Multiverse of You",
     chapter: "Chapter 27",
     tagline: "The best is yet to come.",
@@ -96,33 +108,34 @@ window.MOY = {
     universes: [
       {
         id: "aunt", code: "Earth-A", name: "The Aunt Universe", tagline: "Co-star in chaos",
-        photo: "aunt", caption: "Same pointing technique. Same commitment to the bit.",
+        photos: [["liftoff", "Cleared for takeoff."], ["nephews", "Two nephews, one hug."], ["aunt", "Pointing: synchronized."]],
         body: [
           "Some people get to be loved by you before they can even say your name.",
-          "In this universe you're the aunt: the one whose arrival is an event, whose lap is the best seat in the house, and who takes being silly exactly as seriously as being there.",
-          "Somewhere there's a very small person who thinks you're the coolest human alive. For the record, they're right."
+          "In this universe you're the aunt: the one whose arrival is an event, whose arms are the best seat in the house, and who takes being silly exactly as seriously as being there.",
+          "There are some very small people out there who think you're the coolest human alive. For the record, they're right."
         ],
-        chips: ["Silly faces: on demand", "Pointing: synchronized", "Love: unconditional"]
+        chips: ["Silly faces: on demand", "Liftoff: cleared", "Love: unconditional"]
       },
       {
         id: "daughter", code: "Earth-D", name: "The Daughter Universe", tagline: "The original story",
-        photo: "church-hug", caption: "Wherever you go, you bring your people closer.",
+        photo: "mom", caption: "The original. (Yes, that's The Pucker.)",
         body: [
           "Before you were anyone's girlfriend or anyone's aunt, you were somebody's daughter. You still are, every single day.",
-          "I've watched the way you love the people who raised you: how you show up, how you care, how much of them lives in you. You're the best evidence of everything they did right.",
+          "I've watched the way you love your mom and the people who raised you: how you show up, how you care, how much of them lives in you. You're the best evidence of everything they did right.",
           "I hope they know that. I hope you know it too."
         ],
         chips: ["Raised: with love", "Gives it back: daily", "Proof: you"]
       },
       {
-        id: "sister", code: "Earth-S", name: "The Sister Universe", tagline: "Player 2 has joined",
-        photo: "sister", caption: "Player 1 and Player 2.",   // optional: save a photo with her sibling as originals/27.jpg and rerun tools/build_photos.py
+        id: "sister", code: "Earth-S", name: "The Sister Universe", tagline: "Player 4 of 6",
+        emblem: true,   // shows the six-player badge above the photo
+        photo: "sister", caption: "Getting all six of you in one photo: harder than assembling the Avengers.",
         body: [
-          "In this universe you're a sister, which means you were somebody's first best friend, first teammate, and (let's be honest) probably first argument.",
-          "Siblings get a version of you nobody else does: the inside jokes older than me, the loyalty that never needs explaining, the person who's on your side before you finish the sentence.",
-          "Whoever got you as a sister got very, very lucky."
+          "In this universe you're a sister, five times over: two older brothers, one older sister, two younger brothers, and you, Player 4 of 6, right in the middle of the lineup.",
+          "Which means you got both versions of the job: the little sister with three people ahead of her to learn from, and the big sister two younger brothers grew up with.",
+          "Siblings get a version of you nobody else does: inside jokes older than me, loyalty that never needs explaining, a whole team on your side before you finish the sentence. Five people got you as a sister. That's five very lucky people."
         ],
-        chips: ["Co-op mode: permanent", "Inside jokes: vintage", "Loyalty: max level"]
+        chips: ["Little sister: to three", "Big sister: to two", "Squad size: six"]
       },
       {
         id: "girlfriend", code: "Earth-616", name: "The Girlfriend Universe", tagline: "The one I get to live in",
@@ -154,21 +167,21 @@ window.MOY = {
 
   /* ---------------------------------------------------------------- */
   ch2: {
-    lede: "After careful review of the evidence (26 photos, several of them deeply unserious), the Department has completed its file.",
+    lede: "After careful review of the evidence (34 photos, several of them deeply unserious), the Department has completed its file.",
     dept: "Department of Extraordinary People",
     file: "File No. 27",
     clearance: "Clearance: Boyfriend",
     heroPhoto: "flex",
     heroStamp: "Strength: verified",
     codenameLabel: "Codename",
-    codenames: ["The Golden Hoop", "Agent Pucker", "Captain Peace Sign", "The Side-Eye", "The Unbothered", "Sleeping Beauty (Rail Division)"],
+    codenames: ["Infinite Aura", "Agent Pucker", "Captain Peace Sign", "The Side-Eye", "The Unbothered", "Sleeping Beauty (Rail Division)"],
     reroll: "Reroll",
     nameFallback: "[Redacted. She knows who she is.]",
     fields: [
       ["Age", "27. Power level: still rising."],
       ["Base of operations", "Wherever the good food is"],
       ["Affiliations", "Her family, her friends, her faith, one very lucky boyfriend"],
-      ["Signature equipment", "Gold hoops. Spotted in nearly every photo on file. Even the baby photo has earrings."],
+      ["Catchphrase on file", "\"That's aura.\" (Usually correct.)"],
       ["Standard-issue gear", "One mustard-yellow backpack (Exhibits: the train, the gym)"]
     ],
     weaknessLabel: "Known weaknesses",
@@ -178,6 +191,7 @@ window.MOY = {
       { label: "Being an amazing aunt", value: 100, display: "100 / 100" },
       { label: "Being an incredible girlfriend", value: 100, display: "Beyond measurable limits", overflow: true },
       { label: "Looking beautiful without even trying", value: 100, display: "Unfair advantage", note: "Balance review requested" },
+      { label: "Aura", value: 100, display: "That's aura", note: "Measuring equipment broke", overflow: true },
       { label: "Making ordinary moments special", value: 97, display: "Legendary" },
       { label: "Finding something delicious to eat", value: 95, display: "Elite" },
       { label: "Napping on moving transportation", value: 92, display: "Elite (see: the train)" },
@@ -187,8 +201,10 @@ window.MOY = {
     abilitiesHint: "Tap a card to see the evidence",
     abilities: [
       { id: "pucker", icon: "lips", name: "The Pucker", kicker: "Signature move",
-        back: "Deployed in 6 of the 26 photos submitted as evidence. Effective range: any camera, any occasion. Including Ash Wednesday.",
-        fan: [["thrift", .83, .34, 2.6], ["toad", .29, .57, 1.5], ["ashes", .5, .4, 1.25], ["party-selfie", .82, .67, 1.5], ["kart", .62, .88, 1.3], ["aunt", .35, .46, 1.9]] },
+        back: "Deployed in 7 of the 34 photos on file. Effective range: any camera, any occasion. Including Ash Wednesday. Including next to her mom.",
+        fan: [["thrift", .83, .34, 2.6], ["toad", .29, .57, 1.5], ["ashes", .5, .4, 1.25], ["mom", .27, .5, 2], ["party-selfie", .82, .67, 1.5], ["kart", .62, .88, 1.3], ["aunt", .35, .46, 1.9]] },
+      { id: "aura", icon: "aura", name: "That's Aura", kicker: "Passive ability",
+        back: "Glows in the dark. Literally (evidence attached). Also figuratively, which is harder to photograph. Verdict: that's aura.", photo: "aura" },
       { id: "durable", icon: "shield", name: "Durability: Unbreakable", kicker: "Defense",
         back: "11:58 p.m. Hospital gown, wires everywhere. Still smiling. Still throwing up a peace sign. Blood pressure: 114/66. Spirit: unbreakable.", photo: "hospital" },
       { id: "peace", icon: "peace", name: "Peace, Anywhere", kicker: "Diplomacy",
@@ -227,10 +243,10 @@ window.MOY = {
       title: "The Backwards Cap Saga",
       sub: "4-film collection · A cap. A pucker. Four films. One plot twist.",
       films: [
-        { id: "cap1", photo: "toad", part: "Part I", title: "The Mushroom Kingdom",
-          tagline: "A night at the movies. A very large mushroom is watching.",
+        { id: "cap1", photo: "toad", part: "Part I", title: "Toad Is Watching",
+          tagline: "A night at the movies. Toad, enormous, is right behind them.",
           meta: ["PG", "Starring: The Pucker", "Introducing: the cap"],
-          synopsis: "Our heroes attend a screening. A giant mushroom looms behind them. She deploys The Pucker. He deploys the backwards white cap. A franchise is born.",
+          synopsis: "Our heroes attend a screening. Toad looms behind them, larger than life. She deploys The Pucker. He deploys the backwards white cap. A franchise is born.",
           note: "Every movie is better from the seat next to yours." },
         { id: "cap2", photo: "kart", part: "Part II", title: "The Race Is On",
           tagline: "Same cap. Same pucker. Bigger plumber.",
@@ -334,11 +350,11 @@ window.MOY = {
     start: "Start the quiz",
     questions: [
       { q: "Your signature move, as documented in your official file, appears in how many photos?",
-        a: ["2", "4", "6", "I don't have a signature move"], correct: 2,
+        a: ["3", "5", "7", "I don't have a signature move"], correct: 2,
         quips: ["Too low. Way too low.", "Close, but the evidence says otherwise.", "", "The evidence strongly disagrees."] },
       { q: "In The Backwards Cap Saga, who ends up with the cap?",
-        a: ["Him, obviously", "You", "The mushroom", "It was lost on a train"], correct: 1,
-        quips: ["Not after Part IV.", "", "The mushroom had no involvement. The mushroom is innocent.", "It survived the train. It did not survive you."] },
+        a: ["Him, obviously", "You", "Toad", "It was lost on a train"], correct: 1,
+        quips: ["Not after Part IV.", "", "Toad had no involvement. Toad is innocent.", "It survived the train. It did not survive you."] },
       { q: "What number is on the jersey in Phase Two of your origin story?",
         a: ["3", "23", "33", "27"], correct: 2,
         quips: ["Add a 3.", "Wrong legend.", "", "Nice try. Not everything is about 27. (Most things are.)"] },
@@ -384,8 +400,8 @@ window.MOY = {
         { id: "bite", name: "A Bite of Yours", price: "Free (for me)",
           desc: "Not stolen. Borrowed. Indefinitely." } ] },
       { title: "Dessert", items: [
-        { id: "dessert", name: "Obviously, We're Getting Dessert", price: "Non-negotiable",
-          desc: "Not a question. The dessert menu is a formality." } ] },
+        { id: "dessert", name: "Obviously, We're Getting Dessert", price: "Non-negotiable", photo: "cookies",
+          desc: "Not a question. The dessert menu is a formality. Today's special: whatever is on that tray." } ] },
       { title: "House Special", special: true, items: [
         { id: "special", name: "Good Food, Better Company", price: "Every time",
           desc: "Our signature dish. It's not about the food. It's never been about the food. (The food is also great.)" } ] }
@@ -397,7 +413,7 @@ window.MOY = {
       server: "Server: me", guests: "Guests: 2 (always)",
       empty: "Nothing ordered. Bold. We'll start you with dessert.",
       lines: [["Subtotal", "A lifetime of dinners"], ["Tip", "27%"], ["Total", "Paid in full, forever"]],
-      foot: ["Thank you for dining with us.", "Please come back tomorrow.", "And the day after that."]
+      foot: ["Thank you for dining with us.", "Your birthday dinner: already planned.", "Consider this menu the appetizer."]
     },
     message: "The truth is, I don't really care where we eat. Somewhere fancy, somewhere we found by accident, somewhere with paper napkins. What makes it special is the person across the table. Even something as simple as dinner turns into one of the best parts of my day, because you're there."
   },
@@ -426,15 +442,15 @@ window.MOY = {
     complete: "Twenty-seven reasons. I had to stop somewhere.",
     reasons: [
       { t: "You laugh with your whole face. Eyes closed, head back, gone. It's my favorite thing to cause.", photo: "night-laugh" },
-      { t: "You're the kind of aunt kids remember when they grow up.", photo: "aunt" },
-      { t: "You're a daughter who still makes her parents proud, at 27 and counting." },
-      { t: "Your siblings got a best friend they never had to go looking for." },
+      { t: "You're the kind of aunt kids remember when they grow up.", photo: "liftoff" },
+      { t: "You're a daughter who still makes her parents proud, at 27 and counting.", photo: "mom" },
+      { t: "Little sister to three, big sister to two. Right in the middle of the lineup, and right at the heart of it.", photo: "sister" },
       { t: "You smiled and threw up a peace sign in a hospital bed at 11:58 p.m. Who does that? You do.", photo: "hospital" },
-      { t: "You have perfected The Pucker. Six photos. Zero hesitation.", photo: "kart" },
-      { t: "You keep your faith close, and it shows in how you treat people.", photo: "ashes" },
+      { t: "You have perfected The Pucker. Seven photos. Zero hesitation.", photo: "kart" },
+      { t: "You keep your faith close, and it shows in how you treat people.", photo: "procession" },
       { t: "You can fall asleep on a moving train like it's your job. Honestly, inspiring.", photo: "train" },
       { t: "You'll stand in the rain in a plastic poncho and still give it a thumbs up.", photo: "poncho" },
-      { t: "You can turn a quick stop at a thrift store into a full photoshoot." },
+      { t: "You have aura. Sometimes literally (see: the glowing mask). That's aura.", photo: "aura" },
       { t: "You're strong. Gym strong, yes (we've all seen the flex), but the other kind too.", photo: "flex" },
       { t: "You've been confidently pulling off a look since the white headband and the #33 jersey.", photo: "jersey" },
       { t: "Somebody saved a popsicle-stick ornament with your face on it for fifteen years. That's the effect you've always had on people.", photo: "ornament" },
@@ -448,7 +464,7 @@ window.MOY = {
       { t: "You're the same person in a hospital bed, in a church, on a dance floor, and in a thrift store: completely yourself." },
       { t: "You let me learn you slowly, and you're patient with me while I do." },
       { t: "You make me want to be a better man without ever asking me to be." },
-      { t: "Gold hoops in nearly every photo on file. Consistency is a virtue." },
+      { t: "You hold up a tray of cookies like you just won an award. Honestly? Deserved.", photo: "cookies" },
       { t: "You make ordinary days feel like an occasion.", photo: "trattoria" },
       { t: "There are still so many versions of you left to meet, and I can't wait to meet every single one." },
       { t: "Because you're you. Not the aunt, the daughter, the sister, or the girlfriend, though you're extraordinary at all of them. Just you. If I had every universe to choose from, I would still pick this one, because you're in it.", photo: "garden", final: true }
@@ -469,7 +485,7 @@ window.MOY = {
     lede: "One more scene before the credits.",
     envelope: "For you",
     sealHint: "Tap the seal",
-    greeting: "My love,",           // replaced by "<her name>," if herName is set
+    greeting: "Mor,",               // used when no nickname is set at the top of this file
     letter: [
       "Happy birthday.",
       "I wanted to give you something that couldn't have been made for anyone else. So I went through our photos (the pretty ones, the ridiculous ones, and the ones you'll pretend you don't remember taking) and I kept noticing the same thing: in every single one, you are completely yourself. In a thrift store, in a hospital bed, on a dance floor, in a church, asleep on a train. Same heart. Same you.",
@@ -480,7 +496,7 @@ window.MOY = {
       "Chapter 27 starts now. I'll be right here for all of it."
     ],
     signoff: "Yours, in every universe,",
-    finaleTitle: "Happy 27th Birthday, My Love.",
+    finaleTitle: "Happy 27th Birthday, Mor.",
     finaleLine: "Of all the universes, I'm grateful I found you in this one.",
     rollCredits: "Roll the credits"
   },
@@ -490,31 +506,34 @@ window.MOY = {
     title: "The Multiverse of You",
     sub: "Chapter 27",
     roles: [
-      ["Main Character", "You"],
+      ["Main Character", "Andrea"],
       ["Biggest Fan", "Me"],
       ["Executive Producer", "Love"],
       ["Supporting Cast", "The people lucky enough to know you"],
-      ["Youngest Co-Star", "The one pointing at the camera"],
+      ["Ensemble Cast", "Five siblings (assembling all six: still in progress)"],
+      ["Youngest Co-Stars", "The little ones (one of them pointing at the camera)"],
+      ["Special Guest Star", "My mom"],
       ["Catering Department", "Every restaurant we've ever wanted to try"],
       ["Hair & Makeup", "Still in progress (see behind the scenes)"],
-      ["Wardrobe", "Gold hoops (various) · one Santorini sweatshirt · two matching ski sweaters"],
+      ["Wardrobe", "One Santorini sweatshirt · two matching ski sweaters · one glowing face mask"],
+      ["Pastry Department", "One tray of cookies"],
       ["Signature Move Consultant", "The Pucker"],
       ["Props", "One popsicle-stick ornament (2011) · one #33 jersey · one backwards cap"],
       ["Stunt Coordinator", "Río Misterioso"],
       ["Weather", "Rain (defeated)"],
       ["Transportation", "One very comfortable train seat"],
       ["Visual Effects", "That laugh"],
-      ["Mushroom Liaison", "Toad"],
+      ["Larger-than-Life Cameo", "Toad"],
       ["Main Theme", "Alan Silvestri · The Avengers"],
       ["Additional Score", "Composed live in your browser"],
       ["Location Scouting", "Wherever we go next"],
       ["Filmed on Location in", "This universe"],
       ["Upcoming Productions", "Classified"]
     ],
-    disclaimer: "No hoops were harmed in the making of this film.",
+    disclaimer: "No aura was lost in the making of this film.",
     dedication: "For you. Every year. Every version.",
     stay: "Stay in your seat.",
-    behind: [["rollers", "Hair & makeup, mid-process"], ["party-selfie", "The Pucker, in the wild"], ["church-hug", "Supporting cast"], ["dance", "The dance floor, unrehearsed"], ["kart", "Same cap, again"], ["baby", "Early casting photo"]],
+    behind: [["rollers", "Hair & makeup, mid-process"], ["focus", "Script supervisor, taking notes"], ["church-hug", "Special guest star: my mom"], ["dance", "The dance floor, unrehearsed"], ["kart", "Same cap, again"], ["baby", "Early casting photo"]],
     speed: "Hold to fast-forward"
   },
 
@@ -531,7 +550,7 @@ window.MOY = {
       "You stayed until the very end. Of course you did. Every Marvel fan knows to stay.",
       "So here's the secret I saved for last: I didn't make this because it's your birthday. Your birthday was just a good excuse. I made it because I wanted you to see yourself, for a few minutes, the way I see you every single day.",
       "I love you. In this universe and every other one.",
-      "P.S. Dinner's on me. You pick the place. (Take your time. I know.)"
+      "P.S. See you at dinner. This was just the opening act."
     ],
     end: "Our story will continue...",
     replay: "Replay from the beginning",
@@ -557,7 +576,7 @@ window.MOY = {
     rewardsTitle: "Unlocked: three tickets, redeemable in real life",
     rewards: [
       ["Admit Two", "One movie, your pick. No complaints from me."],
-      ["Table for Two", "One dinner, anywhere you choose. Take all the time you need to decide."],
+      ["Table for Two", "Your birthday dinner is already on the calendar. This ticket is for the next one, anywhere you choose."],
       ["Boarding Pass", "One adventure. Destination: we pick it together."]
     ]
   },
